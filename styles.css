@@ -999,14 +999,243 @@ footer{border-top:1px solid var(--border);padding:32px 0;background:rgba(255,253
 }
 
 /* ============================================================================
+   v4.1 ARCHITECTURAL & EDITORIAL UPGRADES (inspired by BR Tech Studio,
+   crafted 100% in Maison Champagne light luxury)
+   ============================================================================ */
+
+/* ---------- 1. Morphing Context-Aware Cursor Reticle ---------- */
+#cursorReticle{
+  position:fixed;left:0;top:0;z-index:2600;pointer-events:none;
+  width:18px;height:18px;border-radius:999px;
+  border:1.5px solid rgba(143,93,16,.55);background:rgba(255,253,249,.28);
+  backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);
+  display:flex;align-items:center;justify-content:center;
+  transform:translate(-50%,-50%);opacity:0;
+  transition:width .32s var(--ease-spring),height .32s var(--ease-spring),background .28s ease,border-color .28s ease,opacity .3s ease,box-shadow .3s ease;
+}
+#cursorLabel{
+  font-family:var(--font-mono);font-size:10px;font-weight:700;letter-spacing:.18em;
+  color:#FFFDF9;opacity:0;transform:scale(.75);white-space:nowrap;
+  transition:opacity .2s ease,transform .28s var(--ease-spring);
+}
+#cursorReticle.is-active{
+  width:78px;height:78px;
+  background:linear-gradient(135deg,rgba(126,79,10,.92),rgba(200,141,34,.92));
+  border-color:rgba(246,226,176,.85);
+  box-shadow:0 14px 36px rgba(102,68,18,.34);
+}
+#cursorReticle.is-active #cursorLabel{opacity:1;transform:scale(1)}
+#cursorReticle.is-dot{
+  width:34px;height:34px;
+  background:rgba(246,226,176,.22);
+  border-color:var(--gold);
+}
+@media (pointer:coarse),(max-width:1020px){#cursorReticle{display:none!important}}
+
+/* ---------- 2. Kinetic Text-Swap Hover on Header Nav Links ---------- */
+.nav-links a{overflow:hidden}
+.nav-links a span[data-text]{
+  position:relative;display:inline-block;vertical-align:top;line-height:1.35;
+  transition:transform .38s var(--ease-luxury);
+}
+.nav-links a span[data-text]::after{
+  content:attr(data-text);position:absolute;left:0;top:115%;width:100%;
+  color:var(--gold-deep);font-weight:700;opacity:0;
+  transition:opacity .25s ease;
+}
+.nav-links a:hover span[data-text]{
+  transform:translateY(-115%);
+}
+.nav-links a:hover span[data-text]::after{
+  opacity:1;
+}
+@media (max-width:680px){
+  .nav-links a span[data-text]::after{display:none}
+  .nav-links a:hover span[data-text]{transform:none}
+}
+
+/* ---------- 3. Oversized Architectural Rounded Chapter Framing ---------- */
+.section-erp,
+.section-cream,
+.section-why{
+  border-radius:clamp(36px,6vw,84px);
+  margin-inline:clamp(8px,1.8vw,26px);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.85),0 22px 60px rgba(132,92,32,.07);
+}
+
+/* ---------- 4. Scroll-Linked Horizontal Drift Tools Stack ---------- */
+.stack-drift-wrap{
+  width:100%;overflow-x:clip;display:flex;flex-direction:column;gap:12px;padding:6px 0;
+}
+.stack-row{
+  flex-wrap:nowrap;justify-content:center;width:max-content;margin:0 auto;will-change:transform;
+}
+@media (max-width:900px){
+  .stack-row{flex-wrap:wrap;width:100%;transform:none!important}
+}
+
+/* ---------- 5. Circular Arrow Medallion on Editorial Links ---------- */
+.visit-cta b{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:32px;height:32px;border-radius:50%;font-size:15px;
+  background:rgba(246,226,176,.35);border:1px solid var(--border-strong);color:var(--gold-deep);
+  transition:transform .35s var(--ease-spring),background .3s ease,color .3s ease;
+}
+.web-card:hover .visit-cta b,
+.review-cta:hover .visit-cta b{
+  transform:translate(3px,-3px) rotate(8deg);
+  background:linear-gradient(135deg,var(--gold-deep),var(--gold-soft));
+  color:#FFFDF9;
+}
+.read-more{
+  display:inline-flex;align-items:center;gap:10px;
+}
+.read-more::after{
+  content:"↗";display:inline-flex;align-items:center;justify-content:center;
+  width:28px;height:28px;border-radius:50%;font-size:13px;
+  background:rgba(246,226,176,.35);border:1px solid var(--border-strong);color:var(--gold-deep);
+  transition:transform .32s var(--ease-spring),background .28s ease,color .28s ease;
+}
+.blog-card:hover .read-more::after{
+  transform:translate(3px,-3px);
+  background:linear-gradient(135deg,var(--gold-deep),var(--gold-soft));
+  color:#FFFDF9;
+}
+.blog-card:hover .read-more{letter-spacing:0}
+
+/* ---------- 6. Pill-Outlined Ripple Buttons & Inquiry Chips ---------- */
+.btn-pill-ripple{
+  position:relative;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;
+  padding:16px 34px;border-radius:999px;font-weight:700;font-size:.96rem;
+  color:var(--ink);background:rgba(255,253,249,.78);
+  border:1.5px solid var(--border-strong);
+  box-shadow:0 8px 22px rgba(132,92,32,.09),inset 0 1px 0 #fff;
+  transition:color .35s ease,border-color .35s ease,transform .32s var(--ease-spring),box-shadow .35s ease;
+  white-space:nowrap;
+}
+.btn-pill-ripple span{position:relative;z-index:2}
+.btn-pill-ripple::before{
+  content:"";position:absolute;left:50%;top:50%;width:10px;height:10px;border-radius:50%;
+  background:linear-gradient(125deg,#7E4F0A,var(--gold-deep),var(--gold-soft));
+  transform:translate(-50%,-50%) scale(0);opacity:0;
+  transition:transform .55s var(--ease-luxury),opacity .3s ease;z-index:1;
+}
+.btn-pill-ripple:hover{color:#FFFDF9;border-color:transparent;transform:translateY(-2px);box-shadow:0 16px 36px rgba(143,93,16,.28)}
+.btn-pill-ripple:hover::before{transform:translate(-50%,-50%) scale(44);opacity:1}
+
+.inquiry-builder{
+  max-width:780px;margin:0 auto 28px;text-align:center;
+}
+.inq-label{
+  display:block;font-family:var(--font-display);font-size:1.25rem;font-weight:700;color:var(--ink);margin-bottom:16px;
+}
+.inq-label em{font-style:italic;font-weight:500;font-size:.95rem;color:var(--muted)}
+.inq-chips{
+  display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-bottom:22px;
+}
+.inq-chip{
+  position:relative;overflow:hidden;
+  padding:11px 22px;border-radius:999px;font-size:.88rem;font-weight:700;
+  color:var(--ink);background:rgba(255,253,249,.86);
+  border:1.5px solid var(--border);cursor:pointer;
+  transition:color .28s ease,border-color .28s ease,transform .28s var(--ease-spring),background .28s ease,box-shadow .28s ease;
+}
+.inq-chip:hover{transform:translateY(-2px);border-color:var(--border-strong)}
+.inq-chip.is-selected{
+  background:linear-gradient(125deg,#7E4F0A,var(--gold-deep),var(--gold-soft));
+  color:#FFFDF9;border-color:transparent;
+  box-shadow:0 10px 24px rgba(168,112,24,.30);
+}
+.inq-row{
+  display:flex;gap:12px;justify-content:center;align-items:center;flex-wrap:wrap;
+}
+.inq-input{
+  flex:1 1 260px;max-width:340px;padding:16px 22px;border-radius:999px;
+  border:1.5px solid var(--border);background:rgba(255,253,249,.92);
+  font-family:var(--font-body);font-size:.95rem;color:var(--ink);outline:none;
+  transition:border-color .25s ease,box-shadow .25s ease;
+}
+.inq-input::placeholder{color:var(--faint)}
+.inq-input:focus{border-color:var(--gold);box-shadow:0 0 0 4px rgba(232,186,90,.24)}
+.contact-divider{
+  display:flex;align-items:center;gap:16px;margin:28px auto 26px;max-width:620px;
+  color:var(--faint);font-family:var(--font-mono);font-size:10.5px;letter-spacing:.26em;text-transform:uppercase;
+}
+.contact-divider::before,.contact-divider::after{content:"";flex:1;height:1px;background:rgba(198,139,40,.22)}
+
+/* ---------- 7. 2-Column Architectural Editorial Footer ---------- */
+footer.site-footer{
+  background:transparent;border-top:0;padding:18px clamp(8px,1.8vw,26px) 26px;
+}
+.foot-arch{
+  width:100%;max-width:1360px;margin:0 auto;
+  background:linear-gradient(165deg,rgba(255,253,249,.88),rgba(244,234,218,.92));
+  backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
+  border:1px solid var(--border);border-radius:clamp(34px,5vw,72px);
+  padding:clamp(42px,5vw,68px) clamp(24px,4.5vw,64px) clamp(24px,3vw,34px);
+  box-shadow:0 24px 64px rgba(132,92,32,.11),inset 0 1px 0 #fff;
+}
+.foot-grid{
+  display:grid;grid-template-columns:1.5fr 1fr;gap:clamp(30px,5vw,70px);
+  align-items:start;padding-bottom:clamp(28px,3.5vw,42px);
+  border-bottom:1px solid rgba(198,139,40,.20);
+}
+.foot-kicker{
+  font-family:var(--font-mono);font-size:11px;font-weight:700;letter-spacing:.3em;
+  color:var(--gold-deep);margin-bottom:20px;
+}
+.foot-pills{display:flex;flex-wrap:wrap;gap:22px}
+.foot-pill-item{display:flex;flex-direction:column;gap:10px;align-items:flex-start}
+.foot-pill-item small{font-size:.82rem;color:var(--muted);line-height:1.4}
+.foot-pill-item small b{
+  font-family:var(--font-mono);font-size:.66rem;letter-spacing:.18em;color:var(--gold-deep);
+  display:inline-block;margin-right:8px;
+}
+.foot-nav{
+  display:grid;grid-template-columns:repeat(3,minmax(90px,1fr));gap:14px 20px;justify-self:end;
+}
+.foot-nav a{
+  font-size:.94rem;font-weight:600;color:var(--muted);transition:color .25s ease,transform .25s ease;
+}
+.foot-nav a:hover{color:var(--gold-deep);transform:translateX(3px)}
+.foot-arch .foot-inner{
+  width:100%;padding-top:24px;
+}
+.foot-top{display:inline-flex;align-items:center;gap:10px}
+.arrow-circle{
+  display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;
+  border:1px solid var(--border-strong);background:rgba(255,253,249,.8);color:var(--gold-deep);font-size:14px;
+  transition:transform .3s var(--ease-spring),background .25s,color .25s;
+}
+.foot-top:hover .arrow-circle{
+  transform:translateY(-3px);background:linear-gradient(135deg,var(--gold-deep),var(--gold-soft));color:#FFFDF9;
+}
+
+@media (max-width:960px){
+  .foot-grid{grid-template-columns:1fr}
+  .foot-nav{justify-self:start;grid-template-columns:repeat(3,1fr);width:100%}
+}
+@media (max-width:680px){
+  .section-erp,.section-cream,.section-why{border-radius:30px;margin-inline:8px}
+  .btn-pill-ripple{padding:14px 24px;font-size:.88rem;width:100%;max-width:310px}
+  .inq-chip{padding:10px 16px;font-size:.82rem}
+  .inq-input{max-width:100%;width:100%}
+  .foot-pill-item{width:100%}
+  .foot-nav{grid-template-columns:repeat(2,1fr)}
+  .foot-arch{border-radius:28px;padding:34px 20px 24px}
+}
+
+/* ============================================================================
    REDUCED MOTION — calm, luminous, zero disorientation
    ============================================================================ */
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.001s !important;animation-iteration-count:1 !important;transition-duration:.001s !important}
   html{scroll-behavior:auto}
-  #glStage,.bg-video,.bg-fx,.video-frame-shine,#progress{display:none!important}
+  #glStage,.bg-video,.bg-fx,.video-frame-shine,#progress,#cursorReticle{display:none!important}
   .bg-stage{background:var(--cream) url("videos/page-bg-poster.jpg") center/cover no-repeat}
   .rv,.hero-h1 .word,.hero-fade{opacity:1!important;transform:none!important}
   .float-i,.marquee-track{animation:none!important}
+  .stack-row{transform:none!important}
   .tl-fill{transform:scaleY(1)}
 }
+

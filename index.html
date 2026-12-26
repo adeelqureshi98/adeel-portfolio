@@ -58,23 +58,24 @@
   </div>
 </div>
 
-<!-- CURSOR GLOW (desktop only) -->
+<!-- CURSOR GLOW & MORPHING RETICLE (desktop only) -->
 <div id="cursorGlow" aria-hidden="true"></div>
+<div id="cursorReticle" aria-hidden="true"><span id="cursorLabel"></span></div>
 
 <!-- NAV -->
 <header id="nav">
   <a class="brand" href="#top" aria-label="Muhammad Adeel home">MA<span>.</span></a>
   <nav class="nav-links" id="navLinks" aria-label="Primary navigation">
     <span class="nav-pill" id="navPill" aria-hidden="true"></span>
-    <a href="#erp">ERP</a>
-    <a href="#services">Services</a>
-    <a href="#work">Work</a>
-    <a href="#podcast">Podcast</a>
-    <a href="#websites">Websites</a>
-    <a href="#why">Why Me</a>
-    <a href="#reviews">Reviews</a>
-    <a href="#blog">Blog</a>
-    <a href="#faq">FAQ</a>
+    <a href="#erp"><span data-text="ERP">ERP</span></a>
+    <a href="#services"><span data-text="Services">Services</span></a>
+    <a href="#work"><span data-text="Work">Work</span></a>
+    <a href="#podcast"><span data-text="Podcast">Podcast</span></a>
+    <a href="#websites"><span data-text="Websites">Websites</span></a>
+    <a href="#why"><span data-text="Why Me">Why Me</span></a>
+    <a href="#reviews"><span data-text="Reviews">Reviews</span></a>
+    <a href="#blog"><span data-text="Blog">Blog</span></a>
+    <a href="#faq"><span data-text="FAQ">FAQ</span></a>
   </nav>
   <a class="btn btn-gold btn-small magnetic" href="https://wa.me/923318009893" target="_blank" rel="noopener">Hire Me</a>
   <button id="menuBtn" aria-label="Menu" aria-expanded="false" aria-controls="navLinks"><span></span><span></span><span></span></button>
@@ -270,11 +271,16 @@
         <button type="button" class="spot-chip float-i float-soft"><b>06</b><span>ERP Systems</span></button>
       </div>
     </div>
-    <div class="stack-strip rv">
+    <div class="stack-strip rv" id="stackStrip">
       <span class="stack-label">Tools &amp; AI stack I actually use</span>
-      <span class="stack-pills">
-        <span>CapCut</span><span>AI Video Generation</span><span>AI Voiceover</span><span>Video Editing</span><span>Web Development</span><span>Android Builds</span><span>Content Writing</span><span>Podcast Production</span>
-      </span>
+      <div class="stack-drift-wrap">
+        <div class="stack-pills stack-row" data-drift="1">
+          <span>CapCut</span><span>AI Video Generation</span><span>AI Voiceover</span><span>Video Editing</span><span>Reels &amp; Shorts</span><span>Brand Storytelling</span>
+        </div>
+        <div class="stack-pills stack-row" data-drift="-1">
+          <span>Web Development</span><span>Android Builds</span><span>Retail ERP Systems</span><span>Content Writing</span><span>Urdu &amp; English</span><span>Podcast Production</span>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -796,16 +802,33 @@
   <section id="contact" class="section">
     <p class="kicker rv">14 / CONTACT</p>
     <h2 class="section-title rv">Have a Project<br><em class="honey">in Mind?</em></h2>
-    <p class="section-sub rv">Let's make something that stops the scroll. Message me — I reply fast.</p>
+    <p class="section-sub rv">Select what you need below and send a ready-made brief directly on WhatsApp — or reach out the classic way.</p>
     <div class="rv"><div class="contact-card float-i">
+      <div class="inquiry-builder" id="inquiryBuilder">
+        <span class="inq-label">What can I craft for you? <em>(pick one or more)</em></span>
+        <div class="inq-chips" role="group" aria-label="Select services you need">
+          <button type="button" class="inq-chip" data-service="AI Video Ad">AI Video Ad</button>
+          <button type="button" class="inq-chip" data-service="Animated Video">Animated Video</button>
+          <button type="button" class="inq-chip" data-service="Social Media Management">Social Media</button>
+          <button type="button" class="inq-chip" data-service="Business Website">Website</button>
+          <button type="button" class="inq-chip" data-service="Android App">Android App</button>
+          <button type="button" class="inq-chip" data-service="Custom Retail ERP">Custom ERP</button>
+          <button type="button" class="inq-chip" data-service="Podcast / Writing">Podcast &amp; Writing</button>
+        </div>
+        <div class="inq-row">
+          <input type="text" id="inqName" class="inq-input" placeholder="Your name or brand (optional)" maxlength="80" aria-label="Your name or brand">
+          <a class="btn btn-gold btn-big magnetic" id="inqSend" href="https://wa.me/923318009893" target="_blank" rel="noopener">Send Brief on WhatsApp <b>↗</b></a>
+        </div>
+      </div>
+      <div class="contact-divider" aria-hidden="true"><span>or reach out directly</span></div>
       <div class="contact-cta">
-        <a class="btn btn-gold btn-big magnetic" href="https://wa.me/923318009893" target="_blank" rel="noopener">WhatsApp: +92 331 8009893</a>
-        <a class="btn btn-soft btn-big magnetic" href="mailto:amarquraishi@yahoo.com">amarquraishi@yahoo.com</a>
+        <a class="btn-pill-ripple magnetic" href="https://wa.me/923318009893" target="_blank" rel="noopener"><span>+92 331 8009893</span></a>
+        <a class="btn-pill-ripple magnetic" href="mailto:amarquraishi@yahoo.com"><span>amarquraishi@yahoo.com</span></a>
         <a class="btn btn-soft btn-big magnetic" href="assets/muhammad-adeel-cv.pdf" download>Download CV</a>
       </div>
       <div class="contact-meta">
-        <div><strong>Phone</strong><span>+92 331 8009893</span></div>
         <div><strong>Location</strong><span>Kot Addu, Punjab, Pakistan — Remote Worldwide</span></div>
+        <div><strong>Availability</strong><span>Remote across time zones (excl. 7pm–3am PKT)</span></div>
         <div><strong>Status</strong><span class="pulse-dot">Available now</span></div>
       </div>
     </div></div>
@@ -813,11 +836,39 @@
 
 </main>
 
-<footer>
-  <div class="foot-inner">
-    <span>© 2026 Muhammad Adeel. All rights reserved.</span>
-    <span class="foot-tag">AI Videos • Websites • Apps • Podcast • Writing • Social Media</span>
-    <a class="foot-top" href="#top">Back to top ↑</a>
+<footer class="site-footer">
+  <div class="foot-arch">
+    <div class="foot-grid">
+      <div class="foot-contacts">
+        <p class="foot-kicker">LET'S BUILD SOMETHING ICONIC</p>
+        <div class="foot-pills">
+          <div class="foot-pill-item">
+            <a class="btn-pill-ripple" href="mailto:amarquraishi@yahoo.com"><span>amarquraishi@yahoo.com</span></a>
+            <small><b>DIRECT INQUIRY</b> Worldwide &amp; Remote</small>
+          </div>
+          <div class="foot-pill-item">
+            <a class="btn-pill-ripple" href="https://wa.me/923318009893" target="_blank" rel="noopener"><span>+92 331 8009893</span></a>
+            <small><b>CALL / WHATSAPP</b> Replies fast • PKT daytime</small>
+          </div>
+        </div>
+      </div>
+      <nav class="foot-nav" aria-label="Footer navigation">
+        <a href="#erp">Vision ERP</a>
+        <a href="#services">Services</a>
+        <a href="#work">Video Ads</a>
+        <a href="#podcast">Podcast</a>
+        <a href="#websites">Websites</a>
+        <a href="#reviews">Reviews</a>
+        <a href="#blog">Blog &amp; Columns</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+    <div class="foot-inner">
+      <span>© 2026 Muhammad Adeel. All rights reserved.</span>
+      <span class="foot-tag">AI Videos • Websites • Apps • ERP • Podcast • Writing</span>
+      <a class="foot-top" href="#top">Back to top <span class="arrow-circle" aria-hidden="true">↑</span></a>
+    </div>
   </div>
 </footer>
 

@@ -144,3 +144,13 @@ Elevated the light luxury theme (preserving zero dark theme, centered hero, full
 - **Signature 3D Moments:** Vision ERP scroll-driven Apple-Keynote-style 3D bezel with floating callout chips; Services upgraded to a 3D spatial perspective card deck (click flanked cards, swipe, keyboard, chip progress bars); Selected Work gains category filter tabs (`All 19`, `Luxury & Beauty`, `Food & Retail`, `Showreel & Story`), numbered tags, curved 3D perspective film-strip, and live index counter.
 - **Navigation, Typography & Conversion:** sliding floating nav pill with scroll-spy; `Noto Nastaliq Urdu` loaded for Urdu reviews & columns; scroll-filling golden timeline spine; circular back-to-top scroll progress ring; dynamic WhatsApp lead CTA inside the video modal; jump-scroll reveal safety net; balanced 2×3 reviews grid; strict `prefers-reduced-motion` support and zero mobile overflow (`390px`).
 
+## v4.1 — Architectural Polish (inspired by br-tech-studio.netlify.app, 2026-12-26)
+Adapted the best design/UX patterns into Maison Champagne light luxury (zero dark theme, zero copied copy/branding):
+- **Morphing context-aware cursor reticle (`#cursorReticle`):** desktop champagne-gold follower badge that expands into `PLAY` (video/ERP/showreel), `EXPLORE` (websites), and `READ` (blogs/columns).
+- **Kinetic nav text-swap hover:** vertical dual-line roll hover on top navigation links (`span[data-text]`).
+- **Oversized rounded architectural chapter framing:** warm alabaster/travertine sections (`#erp`, `#podcast`, `#why`, `#clients`, `#faq`) gain sculpted `clamp(36px,6vw,84px)` rounded corners.
+- **Scroll-linked horizontal drift:** two non-repeating Tools & AI stack rows glide smoothly in opposite directions on scroll (desktop).
+- **Circular arrow medallions & pill-outlined ripple buttons:** tactile `↗` circular badges on `Visit Live Site` / `Read` / `Back to top` links + expanding gold-ripple pill buttons on contact links.
+- **Multi-select Project Inquiry Chips + Architectural 2-Column Footer:** interactive WhatsApp brief builder inside `#contact` (`AI Video Ad`, `Animated Video`, `Social Media`, `Website`, `Android App`, `Custom ERP`, `Podcast & Writing` + optional name/brand) and 2-column pill-outline editorial footer with micro-captions and availability note.
+
+

@@ -612,4 +612,116 @@
       updateGallery();
     }
   })();
+
+  /* ---------- 15. v4.1 Morphing Context-Aware Cursor Reticle ---------- */
+  (function () {
+    var ret = document.getElementById("cursorReticle");
+    var lbl = document.getElementById("cursorLabel");
+    if (!ret || !lbl || !finePointer || reduceMotion) return;
+
+    var rx = -100, ry = -100, tx = rx, ty = ry, visible = false;
+    function setState(el) {
+      var playTarget = el && el.closest(".work-card, .erp-player, .video-frame");
+      var webTarget = el && el.closest(".web-card");
+      var blogTarget = el && el.closest(".blog-card");
+      var softTarget = el && el.closest("a, button, summary, .spot-chip, .inq-chip");
+      if (playTarget) {
+        lbl.textContent = "PLAY";
+        ret.classList.add("is-active");
+        ret.classList.remove("is-dot");
+      } else if (webTarget) {
+        lbl.textContent = "EXPLORE";
+        ret.classList.add("is-active");
+        ret.classList.remove("is-dot");
+      } else if (blogTarget) {
+        lbl.textContent = "READ";
+        ret.classList.add("is-active");
+        ret.classList.remove("is-dot");
+      } else if (softTarget) {
+        ret.classList.remove("is-active");
+        ret.classList.add("is-dot");
+      } else {
+        ret.classList.remove("is-active", "is-dot");
+      }
+    }
+
+    document.addEventListener("pointermove", function (ev) {
+      tx = ev.clientX;
+      ty = ev.clientY;
+      if (!visible) { ret.style.opacity = "1"; visible = true; }
+      setState(ev.target);
+    }, { passive: true });
+    document.addEventListener("pointerleave", function () {
+      ret.style.opacity = "0";
+      visible = false;
+    });
+    (function loop() {
+      rx += (tx - rx) * 0.18;
+      ry += (ty - ry) * 0.18;
+      ret.style.transform = "translate3d(" + rx.toFixed(1) + "px," + ry.toFixed(1) + "px,0) translate(-50%,-50%)";
+      requestAnimationFrame(loop);
+    })();
+  })();
+
+  /* ---------- 16. v4.1 Scroll-Linked Horizontal Drift on Tools Stack ---------- */
+  (function () {
+    if (reduceMotion) return;
+    var strip = document.getElementById("stackStrip");
+    if (!strip) return;
+    var rows = Array.prototype.slice.call(strip.querySelectorAll(".stack-row"));
+    if (!rows.length) return;
+    var ticking = false;
+    function updateDrift() {
+      ticking = false;
+      if (window.innerWidth <= 900) {
+        rows.forEach(function (r) { r.style.transform = ""; });
+        return;
+      }
+      var rect = strip.getBoundingClientRect();
+      var vh = window.innerHeight;
+      var norm = ((rect.top + rect.height * 0.5) - vh * 0.5) / Math.max(vh, 1);
+      norm = Math.max(-1.2, Math.min(1.2, norm));
+      rows.forEach(function (r) {
+        var dir = parseFloat(r.getAttribute("data-drift")) || 1;
+        var shift = norm * dir * 32;
+        r.style.transform = "translate3d(" + shift.toFixed(1) + "px,0,0)";
+      });
+    }
+    window.addEventListener("scroll", function () {
+      if (!ticking) { ticking = true; requestAnimationFrame(updateDrift); }
+    }, { passive: true });
+    window.addEventListener("resize", updateDrift);
+    updateDrift();
+  })();
+
+  /* ---------- 17. v4.1 Interactive Multi-Select Project Inquiry Brief ---------- */
+  (function () {
+    var wrap = document.getElementById("inquiryBuilder");
+    var send = document.getElementById("inqSend");
+    var nameInput = document.getElementById("inqName");
+    if (!wrap || !send) return;
+    var chips = Array.prototype.slice.call(wrap.querySelectorAll(".inq-chip"));
+    var selected = [];
+
+    function refreshHref() {
+      var who = nameInput && nameInput.value.trim() ? " (from " + nameInput.value.trim() + ")" : "";
+      var services = selected.length ? selected.join(", ") : "a creative project";
+      var msg = "Hi Adeel!" + who + " I'm interested in: " + services + ". Could we discuss timeline & pricing?";
+      send.href = "https://wa.me/923318009893?text=" + encodeURIComponent(msg);
+    }
+
+    chips.forEach(function (chip) {
+      chip.setAttribute("aria-pressed", "false");
+      chip.addEventListener("click", function () {
+        var svc = chip.getAttribute("data-service");
+        var on = chip.classList.toggle("is-selected");
+        chip.setAttribute("aria-pressed", on ? "true" : "false");
+        if (on && selected.indexOf(svc) === -1) selected.push(svc);
+        else if (!on) selected = selected.filter(function (s) { return s !== svc; });
+        refreshHref();
+      });
+    });
+    if (nameInput) nameInput.addEventListener("input", refreshHref);
+    refreshHref();
+  })();
 })();
