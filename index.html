@@ -11,10 +11,11 @@
 <meta property="og:title" content="Muhammad Adeel — AI Video Ads • Websites • Apps • Podcast • Writing">
 <meta property="og:description" content="Remote Social Media Manager, Content Creator, Podcaster & Columnist from Pakistan. Scroll-stopping AI video ads, modern websites, apps and sharp writing for brands worldwide.">
 <meta property="og:image" content="https://adeelqureshi98.github.io/adeel-portfolio/posters/showreel-poster.jpg">
+<meta name="theme-color" content="#FBF7F0">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600..900;1,9..144,600..900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500..900;1,9..144,500..900&family=Inter:wght@400;500;600;700;800&family=Noto+Nastaliq+Urdu:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
 <noscript><style>#loader{display:none}.hero-fade,.hero-h1 .word{opacity:1!important;transform:none!important}.rv{opacity:1!important;transform:none!important;filter:none!important}</style></noscript>
 </head>
@@ -25,27 +26,35 @@
 
 <!-- CINEMATIC VIDEO BACKDROP — full-page animated silk, spans whole scroll -->
 <div class="bg-stage" aria-hidden="true">
-  <video class="bg-video" src="videos/page-bg.mp4" poster="videos/page-bg-poster.jpg" muted loop playsinline autoplay preload="auto"></video>
+  <video class="bg-video" src="videos/page-bg.mp4" poster="videos/page-bg-poster.jpg" muted loop playsinline autoplay preload="metadata"></video>
   <span class="bg-scrim"></span>
   <span class="bg-grain"></span>
-  <!-- LIVING LIGHT LAYER (v3.4) — GPU-only drifting orbs, light rays, rising gold dust -->
+  <!-- LIVING LIGHT LAYER — GPU-only drifting orbs, light rays, subtle champagne mist -->
   <span class="bg-fx" aria-hidden="true">
     <i class="orb o1"></i><i class="orb o2"></i><i class="orb o3"></i>
     <i class="ray r1"></i><i class="ray r2"></i>
     <i class="pt p1"></i><i class="pt p2"></i><i class="pt p3"></i><i class="pt p4"></i>
     <i class="pt p5"></i><i class="pt p6"></i><i class="pt p7"></i><i class="pt p8"></i>
-    <i class="pt p9"></i><i class="pt p10"></i><i class="pt p11"></i><i class="pt p12"></i>
-    <i class="pt p13"></i><i class="pt p14"></i>
+    <i class="pt p9"></i><i class="pt p10"></i>
   </span>
 </div>
 
-<!-- LOADER (light) -->
+<!-- REAL-TIME 3D WEBGL TOURBILLON SCULPTURE LAYER -->
+<canvas id="glStage" aria-hidden="true"></canvas>
+
+<!-- LOADER (luxury curtain split) -->
 <div id="loader" aria-hidden="true">
+  <div class="loader-curtain top"></div>
+  <div class="loader-curtain bottom"></div>
   <div class="loader-inner">
-    <div class="loader-badge"><span>MA</span></div>
+    <div class="loader-emblem">
+      <span class="loader-ring r-a"></span>
+      <span class="loader-ring r-b"></span>
+      <div class="loader-badge"><span>MA</span></div>
+    </div>
     <div class="loader-name">MUHAMMAD ADEEL</div>
+    <div class="loader-sub">Atelier • AI Films • Digital Craft</div>
     <div class="loader-bar"><span id="loaderProgress"></span></div>
-    <div class="loader-sub">Pouring the sunshine…</div>
   </div>
 </div>
 
@@ -54,20 +63,21 @@
 
 <!-- NAV -->
 <header id="nav">
-  <a class="brand" href="#top">MA<span>.</span></a>
-  <nav class="nav-links" id="navLinks">
+  <a class="brand" href="#top" aria-label="Muhammad Adeel home">MA<span>.</span></a>
+  <nav class="nav-links" id="navLinks" aria-label="Primary navigation">
+    <span class="nav-pill" id="navPill" aria-hidden="true"></span>
+    <a href="#erp">ERP</a>
+    <a href="#services">Services</a>
     <a href="#work">Work</a>
     <a href="#podcast">Podcast</a>
     <a href="#websites">Websites</a>
-    <a href="#erp">ERP</a>
-    <a href="#services">Services</a>
     <a href="#why">Why Me</a>
     <a href="#reviews">Reviews</a>
     <a href="#blog">Blog</a>
     <a href="#faq">FAQ</a>
   </nav>
   <a class="btn btn-gold btn-small magnetic" href="https://wa.me/923318009893" target="_blank" rel="noopener">Hire Me</a>
-  <button id="menuBtn" aria-label="Menu"><span></span><span></span><span></span></button>
+  <button id="menuBtn" aria-label="Menu" aria-expanded="false" aria-controls="navLinks"><span></span><span></span><span></span></button>
 </header>
 
 <main id="top">
@@ -86,7 +96,12 @@
     </div>
     <div class="hero-inner hero-centered">
       <div class="hero-portrait hero-fade d1">
-        <img src="assets/adeel-portrait.jpg" alt="Muhammad Adeel" width="400" height="400" fetchpriority="high">
+        <div class="portrait-gyro" aria-hidden="true">
+          <span class="gyro-ring g1"></span>
+          <span class="gyro-ring g2"></span>
+          <span class="gyro-ring g3"></span>
+        </div>
+        <img src="assets/adeel-portrait.jpg" alt="Muhammad Adeel" width="400" height="400" fetchpriority="high" decoding="async">
       </div>
       <p class="kicker hero-fade d1">PORTFOLIO / 2026 — REMOTE WORLDWIDE</p>
       <h1 class="hero-h1" aria-label="Muhammad Adeel"><span class="mask"><span class="word">MUHAMMAD</span></span><br><span class="mask"><span class="word honey">ADEEL</span></span></h1>
@@ -97,11 +112,12 @@
         <a class="btn btn-soft magnetic" href="assets/muhammad-adeel-cv.pdf" download>Download CV</a>
         <a class="btn btn-soft magnetic" href="https://wa.me/923318009893" target="_blank" rel="noopener">WhatsApp Me</a>
       </div>
-      <div class="hero-visual hero-fade d5">
+      <div class="hero-visual hero-fade d5" id="heroVisual">
         <div class="spin-rings" aria-hidden="true"><span class="ring r1"></span><span class="ring r2"></span></div>
         <div class="video-frame tilt">
-          <video class="hero-vid" src="videos/hero-bg.mp4" poster="posters/hero-frame.jpg" muted loop playsinline autoplay preload="auto"></video>
+          <video class="hero-vid" src="videos/hero-bg.mp4" poster="posters/hero-frame.jpg" muted loop playsinline autoplay preload="metadata"></video>
           <span class="video-frame-shine" aria-hidden="true"></span>
+          <span class="video-frame-label" aria-hidden="true"><span>●</span> SHOWREEL • 2026</span>
         </div>
         <div class="spin-badge" aria-hidden="true">
           <svg viewBox="0 0 200 200">
@@ -125,10 +141,10 @@
 
   <!-- STATS -->
   <section class="stats" id="stats">
-    <div class="rv"><div class="stat float-i tint-peach"><div class="stat-num" data-count="10" data-suffix="+">0</div><div class="stat-label">Years Marketing &amp; Communication</div></div></div>
-    <div class="rv"><div class="stat float-i tint-violet"><div class="stat-num" data-count="1" data-suffix="+">0</div><div class="stat-label">Year AI Video Ad Creation</div></div></div>
-    <div class="rv"><div class="stat float-i tint-mint"><div class="stat-num" data-count="15" data-suffix="+">0</div><div class="stat-label">AI Videos Created</div></div></div>
-    <div class="rv"><div class="stat float-i tint-honey"><div class="stat-num" data-count="100" data-suffix="%">0</div><div class="stat-label">Remote Work</div></div></div>
+    <div class="rv"><div class="stat float-i tint-champagne tilt"><div class="stat-num" data-count="10" data-suffix="+">0</div><div class="stat-label">Years Marketing &amp; Communication</div></div></div>
+    <div class="rv"><div class="stat float-i tint-rose tilt"><div class="stat-num" data-count="1" data-suffix="+">0</div><div class="stat-label">Year AI Video Ad Creation</div></div></div>
+    <div class="rv"><div class="stat float-i tint-sage tilt"><div class="stat-num" data-count="15" data-suffix="+">0</div><div class="stat-label">AI Videos Created</div></div></div>
+    <div class="rv"><div class="stat float-i tint-honey tilt"><div class="stat-num" data-count="100" data-suffix="%">0</div><div class="stat-label">Remote Work</div></div></div>
   </section>
 
   <!-- ERP RETAIL SOFTWARE — signature speciality -->
@@ -137,10 +153,16 @@
     <p class="kicker rv">SIGNATURE SPECIALITY</p>
     <h2 class="section-title rv">Vision ERP<br><em class="honey">Complete Retail Management</em></h2>
     <p class="section-sub rv">A complete retail ERP system I designed and built from scratch — live dashboard, smart stock control, sales &amp; POS, HR, accounts and AI business predictions, all in one place. Press play to watch it in action.</p>
-    <div class="erp-showcase rv">
+    <div class="erp-showcase rv" id="erpShowcase">
+      <div class="erp-chip c-tl" aria-hidden="true"><span>◈</span> Live Executive KPIs</div>
+      <div class="erp-chip c-tr" aria-hidden="true"><span>✧</span> AI Stock Forecasts</div>
+      <div class="erp-chip c-bl" aria-hidden="true"><span>✦</span> Instant POS Billing</div>
       <button class="erp-player tilt" data-play="videos/erp-retail-showcase.mp4" data-title="Vision ERP — Retail Management System" aria-label="Play Vision ERP showcase video">
-        <img src="posters/erp-poster.jpg" alt="Vision ERP executive dashboard" loading="lazy">
-        <span class="play-badge">▶</span>
+        <span class="erp-bezel-bar" aria-hidden="true"><i></i><i></i><i></i><small>VISION ERP • EXECUTIVE SUITE</small></span>
+        <span class="erp-media-wrap">
+          <img src="posters/erp-poster.jpg" alt="Vision ERP executive dashboard" loading="lazy" decoding="async">
+          <span class="play-badge">▶</span>
+        </span>
       </button>
     </div>
     <div class="erp-grid">
@@ -157,7 +179,7 @@
   <section id="services" class="section">
     <p class="kicker rv">01 / SERVICES</p>
     <h2 class="section-title rv">Everything a Brand Needs<br><em class="honey">Under One Roof</em></h2>
-    <p class="section-sub rv">Five crafts, one standard.<span class="spot-hint"> Hover to pause, tap a skill or use the arrows to explore.</span></p>
+    <p class="section-sub rv">Six crafts, one standard.<span class="spot-hint"> Hover to pause, tap a skill or use the arrows to explore.</span></p>
     <!-- SERVICES — spotlight (one featured skill at a time) -->
     <div class="spot-stage rv" id="spotStage" tabindex="0" role="region" aria-roledescription="carousel" aria-label="Services spotlight — use left and right arrow keys to browse">
       <div class="spot-panels float-i" id="spotPanels">
@@ -260,107 +282,140 @@
   <section id="work" class="section cine-sec">
    <div class="cine-pin" id="workPin">
     <div class="cine-viewport">
-    <p class="kicker rv">02 / SELECTED WORK — VIDEO ADS</p>
-    <h2 class="section-title rv">Ads That Stop<br>the <em class="honey">Scroll</em></h2>
-    <p class="section-sub rv">Real AI video ads I created for real businesses. Click any card to watch.<span class="cine-hint"> Keep scrolling — the reel runs sideways.</span></p>
+    <div class="work-head-row">
+      <div>
+        <p class="kicker rv">02 / SELECTED WORK — VIDEO ADS</p>
+        <h2 class="section-title rv">Ads That Stop<br>the <em class="honey">Scroll</em></h2>
+        <p class="section-sub rv">Real AI video ads I created for real businesses. Click any card to watch.<span class="cine-hint"> Keep scrolling — the gallery glides in 3D.</span></p>
+      </div>
+      <div class="work-filters rv" role="tablist" aria-label="Filter video ads by category">
+        <button type="button" class="wf-btn is-active" data-filter="all" role="tab" aria-selected="true">All <span>19</span></button>
+        <button type="button" class="wf-btn" data-filter="luxury" role="tab" aria-selected="false">Luxury &amp; Beauty</button>
+        <button type="button" class="wf-btn" data-filter="food" role="tab" aria-selected="false">Food &amp; Retail</button>
+        <button type="button" class="wf-btn" data-filter="animated" role="tab" aria-selected="false">Showreel &amp; Story</button>
+      </div>
+    </div>
     <div class="cine-track" id="workTrack">
-      <div class="rv work-featured cine-cell"><button class="work-card featured tilt float-i" data-play="videos/video-ads-showreel.mp4" data-title="AI Video Ads Showreel">
-        <img src="posters/showreel-poster.jpg" alt="AI Video Ads Showreel" loading="lazy">
+      <div class="rv work-featured cine-cell" data-cat="animated"><button class="work-card featured tilt float-i" data-play="videos/video-ads-showreel.mp4" data-title="AI Video Ads Showreel">
+        <span class="work-idx">01 • FEATURED</span>
+        <img src="posters/showreel-poster.jpg" alt="AI Video Ads Showreel" loading="lazy" decoding="async">
         <span class="play-badge">▶</span>
         <span class="work-meta"><strong>AI Video Ads Showreel</strong><em>Featured — fresh 2026 cinematic cut</em></span>
       </button></div>
-      <div class="rv cine-cell"><button class="work-card tilt float-i" data-play="videos/adeel_studio_showroom_ad.mp4" data-title="Adeel Studio — Showroom Ad">
-        <img src="posters/adeel_studio_showroom_ad.jpg" alt="Adeel Studio showroom ad" loading="lazy">
+      <div class="rv cine-cell" data-cat="luxury"><button class="work-card tilt float-i" data-play="videos/adeel_studio_showroom_ad.mp4" data-title="Adeel Studio — Showroom Ad">
+        <span class="work-idx">02</span>
+        <img src="posters/adeel_studio_showroom_ad.jpg" alt="Adeel Studio showroom ad" loading="lazy" decoding="async">
         <span class="play-badge">▶</span>
         <span class="work-meta"><strong>Adeel Studio — Showroom Ad</strong><em>Interior &amp; furniture showcase</em></span>
       </button></div>
-      <div class="rv cine-cell"><button class="work-card tilt float-i" data-play="videos/babu_pan_shop_ad.mp4" data-title="Babu Pan Shop — Product Ad">
-        <img src="posters/babu_pan_shop_ad.jpg" alt="Babu Pan Shop product ad" loading="lazy">
+      <div class="rv cine-cell" data-cat="food"><button class="work-card tilt float-i" data-play="videos/babu_pan_shop_ad.mp4" data-title="Babu Pan Shop — Product Ad">
+        <span class="work-idx">03</span>
+        <img src="posters/babu_pan_shop_ad.jpg" alt="Babu Pan Shop product ad" loading="lazy" decoding="async">
         <span class="play-badge">▶</span>
         <span class="work-meta"><strong>Babu Pan Shop — Product Ad</strong><em>Local business promo</em></span>
       </button></div>
-      <div class="rv cine-cell"><button class="work-card tilt float-i" data-play="videos/bin_imran_naturals_ad.mp4" data-title="Bin Imran Naturals — Brand Ad">
-        <img src="posters/bin_imran_naturals_ad.jpg" alt="Bin Imran Naturals brand ad" loading="lazy">
+      <div class="rv cine-cell" data-cat="luxury"><button class="work-card tilt float-i" data-play="videos/bin_imran_naturals_ad.mp4" data-title="Bin Imran Naturals — Brand Ad">
+        <span class="work-idx">04</span>
+        <img src="posters/bin_imran_naturals_ad.jpg" alt="Bin Imran Naturals brand ad" loading="lazy" decoding="async">
         <span class="play-badge">▶</span>
         <span class="work-meta"><strong>Bin Imran Naturals — Brand Ad</strong><em>Natural products campaign</em></span>
       </button></div>
-      <div class="rv cine-cell"><button class="work-card tilt float-i" data-play="videos/the_dairy_co_milk_ad.mp4" data-title="The Dairy Co. — Milk Ad">
-        <img src="posters/the_dairy_co_milk_ad.jpg" alt="The Dairy Co. milk ad" loading="lazy">
+      <div class="rv cine-cell" data-cat="food"><button class="work-card tilt float-i" data-play="videos/the_dairy_co_milk_ad.mp4" data-title="The Dairy Co. — Milk Ad">
+        <span class="work-idx">05</span>
+        <img src="posters/the_dairy_co_milk_ad.jpg" alt="The Dairy Co. milk ad" loading="lazy" decoding="async">
         <span class="play-badge">▶</span>
         <span class="work-meta"><strong>The Dairy Co. — Milk Ad</strong><em>Product commercial</em></span>
       </button></div>
-      <div class="rv cine-cell"><button class="work-card tilt float-i" data-play="videos/adeel_studio_showroom_ad_v2.mp4" data-title="Adeel Studio — Showroom Ad (Alt Cut)">
-        <img src="posters/adeel_studio_showroom_ad_v2.jpg" alt="Adeel Studio showroom ad alternate cut" loading="lazy">
+      <div class="rv cine-cell" data-cat="luxury"><button class="work-card tilt float-i" data-play="videos/adeel_studio_showroom_ad_v2.mp4" data-title="Adeel Studio — Showroom Ad (Alt Cut)">
+        <span class="work-idx">06</span>
+        <img src="posters/adeel_studio_showroom_ad_v2.jpg" alt="Adeel Studio showroom ad alternate cut" loading="lazy" decoding="async">
         <span class="play-badge">▶</span>
         <span class="work-meta"><strong>Adeel Studio — Showroom Ad</strong><em>Alternate cut</em></span>
       </button></div>
-      <div class="rv cine-cell"><button class="work-card tilt float-i" data-play="videos/dalbit_lipstick_ad_vertical.mp4" data-title="DALBIT — Lipstick Ad (Vertical)">
-        <img src="posters/dalbit_lipstick_ad_vertical.jpg" alt="DALBIT lipstick brand ad vertical cut" loading="lazy">
+      <div class="rv cine-cell" data-cat="luxury"><button class="work-card tilt float-i" data-play="videos/dalbit_lipstick_ad_vertical.mp4" data-title="DALBIT — Lipstick Ad (Vertical)">
+        <span class="work-idx">07</span>
+        <img src="posters/dalbit_lipstick_ad_vertical.jpg" alt="DALBIT lipstick brand ad vertical cut" loading="lazy" decoding="async">
         <span class="play-badge">▶</span>
         <span class="work-meta"><strong>DALBIT — Lipstick Ad</strong><em>Beauty product commercial — vertical cut</em></span>
       </button></div>
-      <div class="rv cine-cell"><button class="work-card tilt float-i" data-play="videos/dalbit_lipstick_ad_wide.mp4" data-title="DALBIT — Lipstick Ad (Wide)">
-        <img src="posters/dalbit_lipstick_ad_wide.jpg" alt="DALBIT lipstick brand ad wide cut" loading="lazy">
+      <div class="rv cine-cell" data-cat="luxury"><button class="work-card tilt float-i" data-play="videos/dalbit_lipstick_ad_wide.mp4" data-title="DALBIT — Lipstick Ad (Wide)">
+        <span class="work-idx">08</span>
+        <img src="posters/dalbit_lipstick_ad_wide.jpg" alt="DALBIT lipstick brand ad wide cut" loading="lazy" decoding="async">
         <span class="play-badge">▶</span>
         <span class="work-meta"><strong>DALBIT — Lipstick Ad</strong><em>Beauty product commercial — wide cut</em></span>
       </button></div>
-      <div class="rv cine-cell"><button class="work-card tilt float-i" data-play="videos/noore_mehr_bridal_ad_cut1.mp4" data-title="NOORÉ MEHR — Bridal Ad (Cut 1)">
-        <img src="posters/noore_mehr_bridal_ad_cut1.jpg" alt="NOORÉ MEHR bridal fashion film cut 1" loading="lazy">
+      <div class="rv cine-cell" data-cat="luxury"><button class="work-card tilt float-i" data-play="videos/noore_mehr_bridal_ad_cut1.mp4" data-title="NOORÉ MEHR — Bridal Ad (Cut 1)">
+        <span class="work-idx">09</span>
+        <img src="posters/noore_mehr_bridal_ad_cut1.jpg" alt="NOORÉ MEHR bridal fashion film cut 1" loading="lazy" decoding="async">
         <span class="play-badge">▶</span>
         <span class="work-meta"><strong>NOORÉ MEHR — Bridal Ad</strong><em>Bridal fashion film — cut 1</em></span>
       </button></div>
-      <div class="rv cine-cell"><button class="work-card tilt float-i" data-play="videos/noore_mehr_bridal_ad_cut2.mp4" data-title="NOORÉ MEHR — Bridal Ad (Cut 2)">
-        <img src="posters/noore_mehr_bridal_ad_cut2.jpg" alt="NOORÉ MEHR bridal fashion film cut 2" loading="lazy">
+      <div class="rv cine-cell" data-cat="luxury"><button class="work-card tilt float-i" data-play="videos/noore_mehr_bridal_ad_cut2.mp4" data-title="NOORÉ MEHR — Bridal Ad (Cut 2)">
+        <span class="work-idx">10</span>
+        <img src="posters/noore_mehr_bridal_ad_cut2.jpg" alt="NOORÉ MEHR bridal fashion film cut 2" loading="lazy" decoding="async">
         <span class="play-badge">▶</span>
         <span class="work-meta"><strong>NOORÉ MEHR — Bridal Ad</strong><em>Bridal fashion film — cut 2</em></span>
       </button></div>
-      <div class="rv cine-cell"><button class="work-card tilt float-i" data-play="videos/noore_mehr_bridal_ad_cut3.mp4" data-title="NOORÉ MEHR — Bridal Ad (Cut 3)">
-        <img src="posters/noore_mehr_bridal_ad_cut3.jpg" alt="NOORÉ MEHR bridal fashion film cut 3" loading="lazy">
+      <div class="rv cine-cell" data-cat="luxury"><button class="work-card tilt float-i" data-play="videos/noore_mehr_bridal_ad_cut3.mp4" data-title="NOORÉ MEHR — Bridal Ad (Cut 3)">
+        <span class="work-idx">11</span>
+        <img src="posters/noore_mehr_bridal_ad_cut3.jpg" alt="NOORÉ MEHR bridal fashion film cut 3" loading="lazy" decoding="async">
         <span class="play-badge">▶</span>
         <span class="work-meta"><strong>NOORÉ MEHR — Bridal Ad</strong><em>Bridal fashion film — cut 3</em></span>
       </button></div>
-      <div class="rv cine-cell"><button class="work-card tilt float-i" data-play="videos/dewan_e_khas_restaurant_ad.mp4" data-title="DEWAN-E-KHAS — Restaurant Ad">
-        <img src="posters/dewan_e_khas_restaurant_ad.jpg" alt="DEWAN-E-KHAS royal Pakistani dining restaurant ad" loading="lazy">
+      <div class="rv cine-cell" data-cat="food"><button class="work-card tilt float-i" data-play="videos/dewan_e_khas_restaurant_ad.mp4" data-title="DEWAN-E-KHAS — Restaurant Ad">
+        <span class="work-idx">12</span>
+        <img src="posters/dewan_e_khas_restaurant_ad.jpg" alt="DEWAN-E-KHAS royal Pakistani dining restaurant ad" loading="lazy" decoding="async">
         <span class="play-badge">▶</span>
         <span class="work-meta"><strong>DEWAN-E-KHAS — Restaurant Ad</strong><em>Royal Pakistani dining commercial</em></span>
       </button></div>
-      <div class="rv cine-cell"><button class="work-card tilt float-i" data-play="videos/j_zarar_perfume_ad.mp4" data-title="J. ZARAR — Perfume Ad">
-        <img src="posters/j_zarar_perfume_ad.jpg" alt="J. ZARAR original eau de parfum ad" loading="lazy">
+      <div class="rv cine-cell" data-cat="luxury"><button class="work-card tilt float-i" data-play="videos/j_zarar_perfume_ad.mp4" data-title="J. ZARAR — Perfume Ad">
+        <span class="work-idx">13</span>
+        <img src="posters/j_zarar_perfume_ad.jpg" alt="J. ZARAR original eau de parfum ad" loading="lazy" decoding="async">
         <span class="play-badge">▶</span>
         <span class="work-meta"><strong>J. ZARAR — Perfume Ad</strong><em>Fragrance commercial</em></span>
       </button></div>
-      <div class="rv cine-cell"><button class="work-card tilt float-i" data-play="videos/eloria_midnight_bloom_perfume_ad.mp4" data-title="ELORIA — Midnight Bloom Perfume Ad">
-        <img src="posters/eloria_midnight_bloom_perfume_ad.jpg" alt="ELORIA Midnight Bloom eau de parfum ad" loading="lazy">
+      <div class="rv cine-cell" data-cat="luxury"><button class="work-card tilt float-i" data-play="videos/eloria_midnight_bloom_perfume_ad.mp4" data-title="ELORIA — Midnight Bloom Perfume Ad">
+        <span class="work-idx">14</span>
+        <img src="posters/eloria_midnight_bloom_perfume_ad.jpg" alt="ELORIA Midnight Bloom eau de parfum ad" loading="lazy" decoding="async">
         <span class="play-badge">▶</span>
         <span class="work-meta"><strong>ELORIA — Perfume Ad</strong><em>Midnight Bloom fragrance commercial</em></span>
       </button></div>
-      <div class="rv cine-cell"><button class="work-card tilt float-i" data-play="videos/aurevia_lumiere_serum_ad.mp4" data-title="AUREVIA — Lumière Serum Ad">
-        <img src="posters/aurevia_lumiere_serum_ad.jpg" alt="AUREVIA Lumière capsule serum ad" loading="lazy">
+      <div class="rv cine-cell" data-cat="luxury"><button class="work-card tilt float-i" data-play="videos/aurevia_lumiere_serum_ad.mp4" data-title="AUREVIA — Lumière Serum Ad">
+        <span class="work-idx">15</span>
+        <img src="posters/aurevia_lumiere_serum_ad.jpg" alt="AUREVIA Lumière capsule serum ad" loading="lazy" decoding="async">
         <span class="play-badge">▶</span>
         <span class="work-meta"><strong>AUREVIA — Lumière Serum Ad</strong><em>Luxury skincare serum commercial</em></span>
       </button></div>
-      <div class="rv cine-cell"><button class="work-card tilt float-i" data-play="videos/royal_harvest_wheat_flour_ad.mp4" data-title="ROYAL HARVEST — Premium Wheat Flour (Atta) Ad">
-        <img src="posters/royal_harvest_wheat_flour_ad.jpg" alt="ROYAL HARVEST premium wheat flour atta ad" loading="lazy">
+      <div class="rv cine-cell" data-cat="food"><button class="work-card tilt float-i" data-play="videos/royal_harvest_wheat_flour_ad.mp4" data-title="ROYAL HARVEST — Premium Wheat Flour (Atta) Ad">
+        <span class="work-idx">16</span>
+        <img src="posters/royal_harvest_wheat_flour_ad.jpg" alt="ROYAL HARVEST premium wheat flour atta ad" loading="lazy" decoding="async">
         <span class="play-badge">▶</span>
         <span class="work-meta"><strong>ROYAL HARVEST — Wheat Flour Ad</strong><em>Premium atta commercial — from nature's heart to every home</em></span>
       </button></div>
-      <div class="rv cine-cell"><button class="work-card tilt float-i" data-play="videos/coffee_bean_adventure_ad.mp4" data-title="Coffee Bean Adventure — AI Animated Video">
-        <img src="posters/coffee_bean_adventure_ad.jpg" alt="Coffee Bean Adventure AI animated video" loading="lazy">
+      <div class="rv cine-cell" data-cat="animated"><button class="work-card tilt float-i" data-play="videos/coffee_bean_adventure_ad.mp4" data-title="Coffee Bean Adventure — AI Animated Video">
+        <span class="work-idx">17</span>
+        <img src="posters/coffee_bean_adventure_ad.jpg" alt="Coffee Bean Adventure AI animated video" loading="lazy" decoding="async">
         <span class="play-badge">▶</span>
         <span class="work-meta"><strong>Coffee Bean Adventure</strong><em>AI animated story — a little tale of coffee beans</em></span>
       </button></div>
-      <div class="rv cine-cell"><a class="work-card tilt float-i" href="https://youtu.be/Jt3sjBHa1OI" target="_blank" rel="noopener">
-        <img src="https://i.ytimg.com/vi/Jt3sjBHa1OI/hqdefault.jpg" alt="Pest Master mouse glue traps product ad" loading="lazy">
+      <div class="rv cine-cell" data-cat="food"><a class="work-card tilt float-i" href="https://youtu.be/Jt3sjBHa1OI" target="_blank" rel="noopener">
+        <span class="work-idx">18 • YOUTUBE</span>
+        <img src="https://i.ytimg.com/vi/Jt3sjBHa1OI/hqdefault.jpg" alt="Pest Master mouse glue traps product ad" loading="lazy" decoding="async">
         <span class="play-badge">▶</span>
         <span class="work-meta"><strong>Pest Master — Mouse Glue Traps</strong><em>Product ad — effective mouse control for home and kitchen</em></span>
       </a></div>
-      <div class="rv cine-cell"><button class="work-card tilt float-i" data-play="videos/dark_chocolate_hazelnut_ad.mp4" data-title="Dark Chocolate with Roasted Hazelnuts — AI Video Ad">
-        <img src="posters/dark_chocolate_hazelnut_ad.jpg" alt="Dark chocolate with roasted hazelnuts AI video ad" loading="lazy">
+      <div class="rv cine-cell" data-cat="animated"><button class="work-card tilt float-i" data-play="videos/dark_chocolate_hazelnut_ad.mp4" data-title="Dark Chocolate with Roasted Hazelnuts — AI Video Ad">
+        <span class="work-idx">19</span>
+        <img src="posters/dark_chocolate_hazelnut_ad.jpg" alt="Dark chocolate with roasted hazelnuts AI video ad" loading="lazy" decoding="async">
         <span class="play-badge">▶</span>
         <span class="work-meta"><strong>Dark Chocolate — Hazelnut Ad</strong><em>AI video ad — dark chocolate with roasted hazelnuts</em></span>
       </button></div>
     </div>
-    <div class="cine-progress" aria-hidden="true"><span id="workProg"></span></div>
+    <div class="cine-progress-wrap" aria-hidden="true">
+      <span class="cine-count" id="workCount">01 / 19</span>
+      <div class="cine-progress"><span id="workProg"></span></div>
+      <span class="cine-count">SCROLL →</span>
+    </div>
     </div>
    </div>
   </section>
@@ -546,7 +601,7 @@
         <blockquote>&ldquo;Our stock, billing and staff records used to live in three different notebooks. Adeel built us one simple system that keeps everything in one place — the daily routine feels calmer now.&rdquo;</blockquote>
         <figcaption><strong>Business owner</strong><span>Custom ERP management system</span></figcaption>
       </figure></div>
-      <div class="rv rv-wide"><a class="review-card review-cta tilt float-i" href="https://wa.me/923318009893" target="_blank" rel="noopener">
+      <div class="rv"><a class="review-card review-cta tilt float-i" href="https://wa.me/923318009893" target="_blank" rel="noopener">
         <strong>Worked with me?</strong>
         <p>Share your experience on WhatsApp — your words could be featured here.</p>
         <span class="visit-cta">Write a review <b>&#8599;</b></span>
@@ -651,7 +706,8 @@
   <section id="experience" class="section">
     <p class="kicker rv">12 / EXPERIENCE</p>
     <h2 class="section-title rv">A Decade of Marketing,<br><em class="honey">Now in Motion</em></h2>
-    <div class="timeline">
+    <div class="timeline" id="expTimeline">
+      <span class="tl-fill" id="tlFill" aria-hidden="true"></span>
       <div class="t-item rv float-i">
         <span class="t-dot" aria-hidden="true"></span>
         <span class="t-date">2026 — Present</span>
@@ -765,21 +821,35 @@
   </div>
 </footer>
 
+<!-- FLOATING BACK-TO-TOP WITH SCROLL PROGRESS RING -->
+<button id="toTop" type="button" aria-label="Back to top">
+  <svg viewBox="0 0 48 48" aria-hidden="true">
+    <circle class="tt-bg" cx="24" cy="24" r="21"/>
+    <circle class="tt-fg" id="toTopRing" cx="24" cy="24" r="21"/>
+  </svg>
+  <span aria-hidden="true">↑</span>
+</button>
+
 <!-- FLOATING WHATSAPP -->
 <a id="waFloat" href="https://wa.me/923318009893" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
   <svg viewBox="0 0 32 32" width="30" height="30" fill="currentColor"><path d="M16 3C9.4 3 4 8.4 4 15c0 2.4.7 4.6 2 6.5L4 29l7.7-2c1.8 1 3.9 1.6 6.1 1.6h.2c6.6 0 12-5.4 12-12S22.6 3 16 3zm0 21.8c-1.9 0-3.7-.5-5.3-1.5l-.4-.2-4.6 1.2 1.2-4.5-.3-.4c-1-1.6-1.6-3.5-1.6-5.4C5 9.9 10 5 16 5s11 4.9 11 11-4.9 8.8-11 8.8zm6-8.1c-.3-.2-1.9-1-2.2-1.1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.6-1.6-.9-.9-1.6-1.9-1.8-2.2-.2-.3 0-.5.2-.6l.5-.6c.2-.2.2-.4.3-.6.1-.2 0-.4 0-.6-.1-.2-.7-1.8-1-2.4-.3-.6-.5-.6-.7-.6h-.6c-.2 0-.6.2-.9.4-.3.3-1.1 1.1-1.1 2.7s1.2 3.1 1.3 3.4c.1.2 2.2 3.4 5.4 4.8 1.9.8 2.6.9 3.5.7.6-.1 1.9-.8 2.1-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.2-.6-.4z"/></svg>
 </a>
 
 <!-- VIDEO MODAL -->
-<div id="modal" aria-hidden="true" role="dialog" aria-label="Video player">
+<div id="modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
   <div class="modal-backdrop" data-close></div>
   <div class="modal-box float-none">
-    <button class="modal-close" data-close aria-label="Close">✕</button>
+    <button class="modal-close" type="button" data-close aria-label="Close">✕</button>
     <h3 id="modalTitle"></h3>
     <video id="modalVideo" controls playsinline preload="none"></video>
+    <div class="modal-foot">
+      <span>Want a similar video or custom build for your brand?</span>
+      <a class="btn btn-gold btn-small" id="modalCta" href="https://wa.me/923318009893" target="_blank" rel="noopener">Order on WhatsApp ↗</a>
+    </div>
   </div>
 </div>
 
+<script src="luxury-3d.js"></script>
 <script src="script.js"></script>
 </body>
 </html>
