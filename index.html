@@ -19,17 +19,80 @@
 <link rel="stylesheet" href="styles.css">
 <noscript><style>#loader{display:none}.hero-fade,.hero-h1 .word{opacity:1!important;transform:none!important}.rv{opacity:1!important;transform:none!important;filter:none!important}</style></noscript>
 <style id="luxury-door-css">
-#lux-door{position:fixed;inset:0;z-index:99999;display:flex;cursor:pointer;perspective:1200px}
-#lux-door .panel{flex:1;background:radial-gradient(circle at 50% 30%,#0a6b4f,#04382a 55%,#022c22);border:2px solid #c9a227;transition:transform 1.5s cubic-bezier(.7,0,.2,1);display:flex;flex-direction:column;align-items:center;justify-content:center;color:#e7c65a;font-family:Georgia,serif;text-align:center;padding:20px;box-shadow:inset 0 0 80px rgba(0,0,0,.55)}
-#lux-door .panel h1{font-size:clamp(28px,6vw,54px);margin:0;font-weight:600;letter-spacing:1px}
-#lux-door .panel small{margin-top:14px;letter-spacing:3px;text-transform:uppercase;color:#f3df9a}
-#lux-door.open .left{transform:translateX(-102%) rotateY(18deg)}
-#lux-door.open .right{transform:translateX(102%) rotateY(-18deg)}
-#lux-scratch{position:fixed;bottom:22px;right:22px;z-index:99998;background:linear-gradient(135deg,#064e3b,#022c22);color:#e7c65a;padding:14px 18px;border:2px solid #c9a227;border-radius:16px;font-family:Georgia,serif;cursor:pointer;box-shadow:0 12px 35px rgba(0,0,0,.35)}
-@media(max-width:640px){#lux-scratch{bottom:16px;right:16px;font-size:14px}}
+/* ===== LUXURY RIBBON DOOR + SCRATCH REVEAL v2 ===== */
+body.lux-lock{overflow:hidden!important}
+#lux-door{position:fixed;inset:0;z-index:99999;cursor:pointer;perspective:1600px;font-family:Georgia,'Times New Roman',serif;-webkit-tap-highlight-color:transparent}
+#lux-door .door-panel{position:absolute;top:0;width:50.5%;height:100%;overflow:hidden;
+ background:
+  radial-gradient(circle at 50% 18%,rgba(231,198,90,.28),transparent 42%),
+  repeating-radial-gradient(circle at 50% 120%,transparent 0 46px,rgba(201,162,39,.14) 47px 48px),
+  linear-gradient(160deg,#0b7a5c 0%,#065f46 34%,#04382a 68%,#022c22 100%);
+ transition:transform 1.7s cubic-bezier(.76,0,.24,1) .55s;will-change:transform}
+#lux-door .door-left{left:0;transform-origin:left center;box-shadow:inset -30px 0 60px rgba(0,0,0,.5)}
+#lux-door .door-right{right:0;transform-origin:right center;box-shadow:inset 30px 0 60px rgba(0,0,0,.5)}
+#lux-door .arch{position:absolute;inset:26px;border:2px solid rgba(231,198,90,.85);border-radius:999px 999px 18px 18px;box-shadow:inset 0 0 0 6px rgba(2,44,34,.55),inset 0 0 0 8px rgba(201,162,39,.55),inset 0 0 90px rgba(0,0,0,.45)}
+#lux-door .arch:before{content:"✦ ❋ ✦";position:absolute;top:14px;left:50%;transform:translateX(-50%);color:#e7c65a;letter-spacing:10px;font-size:15px;white-space:nowrap}
+#lux-door .door-name{position:absolute;top:34%;width:100%;text-align:center;color:#f3df9a;text-shadow:0 3px 18px rgba(0,0,0,.55);padding:0 12px;box-sizing:border-box}
+#lux-door .door-name h1{margin:0;font-size:clamp(30px,6.5vw,62px);font-weight:600;letter-spacing:1px;font-style:italic}
+#lux-door .door-name small{display:block;margin-top:12px;letter-spacing:4px;text-transform:uppercase;font-size:11px;color:#e7c65a}
+/* ribbon cross */
+#lux-door .ribbon-v,#lux-door .ribbon-h{position:absolute;z-index:5;pointer-events:none;
+ background:linear-gradient(90deg,#8a6a14,#c9a227 22%,#ffe9a3 50%,#c9a227 78%,#8a6a14);
+ box-shadow:0 0 24px rgba(0,0,0,.45),inset 0 0 12px rgba(122,84,0,.55);transition:transform .8s cubic-bezier(.7,0,.3,1),opacity .8s}
+#lux-door .ribbon-v{top:0;bottom:0;left:50%;width:56px;margin-left:-28px}
+#lux-door .ribbon-h{left:0;right:0;top:50%;height:40px;margin-top:-20px;background:linear-gradient(180deg,#8a6a14,#c9a227 22%,#ffe9a3 50%,#c9a227 78%,#8a6a14)}
+#lux-door .ribbon-v:before,#lux-door .ribbon-h:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(45deg,transparent 0 10px,rgba(255,255,255,.16) 10px 12px)}
+/* bow */
+#lux-bow{position:absolute;left:50%;top:50%;z-index:6;width:190px;height:150px;transform:translate(-50%,-50%);transition:transform .8s cubic-bezier(.7,0,.3,1),opacity .7s;filter:drop-shadow(0 14px 22px rgba(0,0,0,.5));animation:luxPulse 1.8s ease-in-out infinite}
+@keyframes luxPulse{0%,100%{transform:translate(-50%,-50%) scale(1)}50%{transform:translate(-50%,-50%) scale(1.06)}}
+#lux-bow .loop{position:absolute;top:18px;width:82px;height:56px;border:11px solid #d9b23c;border-radius:50% 50% 50% 50%/62% 62% 38% 38%;background:radial-gradient(ellipse at center,rgba(255,233,163,.5),rgba(160,116,20,.25));box-sizing:border-box}
+#lux-bow .loop.l{left:2px;transform:rotate(-24deg)}
+#lux-bow .loop.r{right:2px;transform:rotate(24deg)}
+#lux-bow .tail{position:absolute;top:72px;width:34px;height:74px;background:linear-gradient(180deg,#e7c65a,#a67c1a);clip-path:polygon(0 0,100% 0,100% 100%,50% 78%,0 100%)}
+#lux-bow .tail.l{left:48px;transform:rotate(16deg);transform-origin:top center}
+#lux-bow .tail.r{right:48px;transform:rotate(-16deg);transform-origin:top center}
+#lux-bow .knot{position:absolute;left:50%;top:48px;transform:translateX(-50%);width:58px;height:58px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff3c4,#e7c65a 45%,#9a7418);border:2px solid #7a5a10;display:flex;align-items:center;justify-content:center;color:#04382a;font-weight:700;font-size:17px;letter-spacing:1px}
+#lux-door .tap-hint{position:absolute;left:50%;bottom:7%;transform:translateX(-50%);z-index:7;color:#fff3c4;background:rgba(2,44,34,.72);border:1px solid #c9a227;border-radius:999px;padding:11px 22px;letter-spacing:3px;text-transform:uppercase;font-size:12px;white-space:nowrap;transition:opacity .4s}
+#lux-door .door-date{position:absolute;left:50%;top:6%;transform:translateX(-50%);z-index:7;color:#f3df9a;letter-spacing:5px;text-transform:uppercase;font-size:12px;white-space:nowrap;text-shadow:0 2px 10px #000}
+/* opening sequence: ribbon unties first, then doors swing */
+#lux-door.opening .ribbon-v{transform:translateY(-105%);opacity:0}
+#lux-door.opening .ribbon-h{transform:scaleX(0);opacity:0}
+#lux-door.opening #lux-bow{animation:none;transform:translate(-50%,-50%) scale(1.7) rotate(14deg);opacity:0}
+#lux-door.opening .tap-hint,#lux-door.opening .door-date{opacity:0}
+#lux-door.opening .door-left{transform:rotateY(-102deg)}
+#lux-door.opening .door-right{transform:rotateY(102deg)}
+@media(max-width:640px){#lux-door .arch{inset:14px}#lux-door .ribbon-v{width:40px;margin-left:-20px}#lux-bow{width:150px;height:120px}#lux-bow .loop{width:64px;height:44px;border-width:9px}#lux-door .door-name{top:26%}}
+/* ===== SCRATCH SECTION ===== */
+#scratch-reveal{position:relative;z-index:3;padding:64px 20px 70px;text-align:center;font-family:Georgia,'Times New Roman',serif}
+#scratch-reveal .scratch-kicker{letter-spacing:5px;text-transform:uppercase;font-size:12px;color:#0a6b4f;margin:0 0 8px}
+#scratch-reveal h2{margin:0 0 10px;font-size:clamp(30px,5vw,48px);color:#04382a;font-style:italic}
+#scratch-reveal .scratch-sub{margin:0 auto 26px;max-width:560px;color:#5b4a1f;font-family:Inter,system-ui,sans-serif;font-size:15px;line-height:1.6}
+.scratch-card{position:relative;max-width:620px;height:300px;margin:0 auto;border-radius:26px;overflow:hidden;border:3px solid #c9a227;box-shadow:0 24px 60px rgba(4,56,42,.35);background:radial-gradient(circle at 50% 20%,#0b7a5c,#04382a 70%);touch-action:none;user-select:none;-webkit-user-select:none}
+.scratch-under{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:24px;box-sizing:border-box;color:#f3df9a}
+.scratch-under .big{font-size:clamp(28px,5.5vw,44px);font-style:italic;color:#ffe9a3;text-shadow:0 3px 16px rgba(0,0,0,.5)}
+.scratch-under .mid{letter-spacing:3px;text-transform:uppercase;font-size:12px}
+.scratch-under a{margin-top:10px;background:linear-gradient(135deg,#e7c65a,#c9a227);color:#04382a;font-family:Inter,system-ui,sans-serif;font-weight:700;text-decoration:none;padding:12px 26px;border-radius:999px}
+#scratchCanvas{position:absolute;inset:0;width:100%;height:100%;cursor:crosshair;transition:opacity .8s}
+.scratch-reset{margin-top:18px;background:none;border:1px solid #c9a227;color:#7a5a10;border-radius:999px;padding:9px 20px;cursor:pointer;font-family:Inter,system-ui,sans-serif;font-weight:600}
 </style></head>
-<body><div id="lux-door" role="button" aria-label="Open portfolio"><div class="panel left"><h1>✦ Muhammad</h1><small>Tap to Open</small></div><div class="panel right"><h1>Adeel ✦</h1><small>Luxury Portfolio</small></div></div><button id="lux-scratch" type="button">Scratch to Reveal ✦</button><script>
-(function(){var d=document.getElementById('lux-door');d.addEventListener('click',function(){d.classList.add('open');setTimeout(function(){d.remove()},1600)});var s=document.getElementById('lux-scratch');s.addEventListener('click',function(){s.textContent='✦ Adeel Qureshi — Available for Work ✦';});})();
+<body>
+<div id="lux-door" role="button" tabindex="0" aria-label="Tap the ribbon to open Muhammad Adeel portfolio">
+  <div class="door-panel door-left"><div class="arch"></div><div class="door-name"><h1>Muhammad</h1><small>Social Media • AI Video</small></div></div>
+  <div class="door-panel door-right"><div class="arch"></div><div class="door-name"><h1>Adeel</h1><small>Websites • Apps • Podcast</small></div></div>
+  <div class="ribbon-h"></div><div class="ribbon-v"></div>
+  <div id="lux-bow" aria-hidden="true"><span class="loop l"></span><span class="loop r"></span><span class="tail l"></span><span class="tail r"></span><span class="knot">MA</span></div>
+  <div class="door-date">✦ Portfolio • 2026 ✦</div>
+  <div class="tap-hint">🎀 Tap the ribbon to open</div>
+</div>
+<script>
+(function(){
+  document.body.classList.add('lux-lock');
+  var d=document.getElementById('lux-door'),done=false;
+  function open(){ if(done)return; done=true; d.classList.add('opening');
+    setTimeout(function(){ d.remove(); document.body.classList.remove('lux-lock'); },2600); }
+  d.addEventListener('click',open);
+  d.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' ')open(); });
+})();
 </script>
 
 <!-- SCROLL PROGRESS -->
@@ -142,6 +205,65 @@
     </div>
     <div class="scroll-hint hero-fade d5" aria-hidden="true"><span></span></div>
   </section>
+
+
+  <!-- SCRATCH TO REVEAL -->
+  <section id="scratch-reveal" aria-label="Scratch to reveal">
+    <p class="scratch-kicker">✦ A Little Surprise ✦</p>
+    <h2>Scratch to Reveal</h2>
+    <p class="scratch-sub">Ungli ya mouse se gold card ko scratch karein — neeche khaas paigham chhupa hai.</p>
+    <div class="scratch-card" id="scratchCard">
+      <div class="scratch-under">
+        <div class="mid">✦ Muhammad Adeel ✦</div>
+        <div class="big">Available for Work</div>
+        <div class="mid">Remote Worldwide • Portfolio 2026</div>
+        <a href="https://wa.me/923318009893" target="_blank" rel="noopener">WhatsApp par baat karein</a>
+      </div>
+      <canvas id="scratchCanvas" aria-label="Scratch card"></canvas>
+    </div>
+    <button class="scratch-reset" id="scratchReset" type="button">↺ Dobara scratch karein</button>
+  </section>
+<script>
+(function(){
+  var card=document.getElementById('scratchCard'),cv=document.getElementById('scratchCanvas'),ctx=cv.getContext('2d');
+  var drawing=false,last=null,cleared=false,moves=0;
+  function paint(){
+    var r=card.getBoundingClientRect(),dpr=Math.min(window.devicePixelRatio||1,2);
+    cv.width=r.width*dpr; cv.height=r.height*dpr; ctx.setTransform(dpr,0,0,dpr,0,0);
+    var g=ctx.createLinearGradient(0,0,r.width,r.height);
+    g.addColorStop(0,'#8a6a14');g.addColorStop(.25,'#e7c65a');g.addColorStop(.5,'#fff0b3');g.addColorStop(.75,'#c9a227');g.addColorStop(1,'#8a6a14');
+    ctx.globalCompositeOperation='source-over'; ctx.fillStyle=g; ctx.fillRect(0,0,r.width,r.height);
+    ctx.fillStyle='rgba(122,84,0,.18)';
+    for(var x=14;x<r.width;x+=34)for(var y=14;y<r.height;y+=34){ctx.beginPath();ctx.arc(x,y,3,0,7);ctx.fill();}
+    ctx.strokeStyle='rgba(122,84,0,.65)';ctx.lineWidth=2;ctx.strokeRect(14,14,r.width-28,r.height-28);
+    ctx.fillStyle='#04382a';ctx.textAlign='center';
+    ctx.font='italic 600 34px Georgia,serif';ctx.fillText('Scratch Here ♥',r.width/2,r.height/2-6);
+    ctx.font='600 13px Inter,system-ui,sans-serif';ctx.fillText('S C R A T C H   T O   R E V E A L',r.width/2,r.height/2+30);
+    cv.style.opacity='1';cv.style.pointerEvents='auto';cleared=false;moves=0;
+  }
+  function pos(e){var r=cv.getBoundingClientRect();var t=e.touches?e.touches[0]:e;return{x:t.clientX-r.left,y:t.clientY-r.top};}
+  function scratch(p){
+    ctx.globalCompositeOperation='destination-out';ctx.lineCap='round';ctx.lineJoin='round';ctx.lineWidth=52;
+    ctx.beginPath(); if(last){ctx.moveTo(last.x,last.y);ctx.lineTo(p.x,p.y);}else{ctx.moveTo(p.x,p.y);ctx.lineTo(p.x+.1,p.y+.1);} ctx.stroke(); last=p;
+    if(++moves%14===0)check();
+  }
+  function check(){
+    if(cleared)return;
+    try{var d=ctx.getImageData(0,0,cv.width,cv.height).data,clear=0,total=0;
+      for(var i=3;i<d.length;i+=64){total++;if(d[i]<40)clear++;}
+      if(total&&clear/total>0.42){cleared=true;cv.style.opacity='0';cv.style.pointerEvents='none';}
+    }catch(e){}
+  }
+  function start(e){drawing=true;last=null;scratch(pos(e));e.preventDefault();}
+  function move(e){if(!drawing)return;scratch(pos(e));e.preventDefault();}
+  function end(){drawing=false;last=null;check();}
+  cv.addEventListener('pointerdown',start);cv.addEventListener('pointermove',move);
+  window.addEventListener('pointerup',end);cv.addEventListener('pointerleave',end);
+  document.getElementById('scratchReset').addEventListener('click',paint);
+  var rt;window.addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(function(){if(!cleared)paint();},250);});
+  paint();
+})();
+</script>
 
   <!-- MARQUEE RIBBON -->
   <div class="marquee marquee-gold" aria-hidden="true">
