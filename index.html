@@ -18,8 +18,19 @@
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500..900;1,9..144,500..900&family=Inter:wght@400;500;600;700;800&family=Noto+Nastaliq+Urdu:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
 <noscript><style>#loader{display:none}.hero-fade,.hero-h1 .word{opacity:1!important;transform:none!important}.rv{opacity:1!important;transform:none!important;filter:none!important}</style></noscript>
-</head>
-<body>
+<style id="luxury-door-css">
+#lux-door{position:fixed;inset:0;z-index:99999;display:flex;cursor:pointer;perspective:1200px}
+#lux-door .panel{flex:1;background:radial-gradient(circle at 50% 30%,#0a6b4f,#04382a 55%,#022c22);border:2px solid #c9a227;transition:transform 1.5s cubic-bezier(.7,0,.2,1);display:flex;flex-direction:column;align-items:center;justify-content:center;color:#e7c65a;font-family:Georgia,serif;text-align:center;padding:20px;box-shadow:inset 0 0 80px rgba(0,0,0,.55)}
+#lux-door .panel h1{font-size:clamp(28px,6vw,54px);margin:0;font-weight:600;letter-spacing:1px}
+#lux-door .panel small{margin-top:14px;letter-spacing:3px;text-transform:uppercase;color:#f3df9a}
+#lux-door.open .left{transform:translateX(-102%) rotateY(18deg)}
+#lux-door.open .right{transform:translateX(102%) rotateY(-18deg)}
+#lux-scratch{position:fixed;bottom:22px;right:22px;z-index:99998;background:linear-gradient(135deg,#064e3b,#022c22);color:#e7c65a;padding:14px 18px;border:2px solid #c9a227;border-radius:16px;font-family:Georgia,serif;cursor:pointer;box-shadow:0 12px 35px rgba(0,0,0,.35)}
+@media(max-width:640px){#lux-scratch{bottom:16px;right:16px;font-size:14px}}
+</style></head>
+<body><div id="lux-door" role="button" aria-label="Open portfolio"><div class="panel left"><h1>✦ Muhammad</h1><small>Tap to Open</small></div><div class="panel right"><h1>Adeel ✦</h1><small>Luxury Portfolio</small></div></div><button id="lux-scratch" type="button">Scratch to Reveal ✦</button><script>
+(function(){var d=document.getElementById('lux-door');d.addEventListener('click',function(){d.classList.add('open');setTimeout(function(){d.remove()},1600)});var s=document.getElementById('lux-scratch');s.addEventListener('click',function(){s.textContent='✦ Adeel Qureshi — Available for Work ✦';});})();
+</script>
 
 <!-- SCROLL PROGRESS -->
 <div id="progress" aria-hidden="true"></div>
